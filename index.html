@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a52d48" />
+    <meta
+      name="description"
+      content="A tiny Christmas Wonderland made with love for Wadi."
+    />
+    <title>Wadi's Christmas Wonderland 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+    <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a
+        class="brand"
+        href="#"
+        onclick="
+          goToStage(1);
+          return false;
+        "
+        aria-label="Go to home"
+        >❄ <span>Wadi's Wonderland</span></a
+      >
+      <div class="topbar-right">
+        <div class="countdown" id="countdown" aria-live="polite">
+          🎄 Christmas magic is near
+        </div>
+        <div class="language-switch" aria-label="Choose language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="my">မြန်မာ</button>
+          <button class="lang-btn" data-lang="th">TH</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage active" id="stage1">
+        <div class="hero glass">
+          <div class="hero-stars" aria-hidden="true">✦　✧　✦　✧　✦</div>
+          <div class="hero-tree" aria-hidden="true">
+            <span>✨</span>🎄<span>✨</span>
+          </div>
+          <div class="hero-content">
+            <span class="eyebrow" data-i18n="welcomeTag"
+              >A LITTLE CHRISTMAS MAGIC</span
+            >
+            <h1 data-i18n="welcomeTitle">
+              Welcome to<br /><span>Wadi's Christmas Wonderland</span>
+            </h1>
+            <p data-i18n="welcomeText">
+              A tiny Christmas world made just for you, filled with warmth,
+              magic, and little moments of happiness.
+            </p>
+            <div class="hero-buttons">
+              <button
+                class="primary-btn"
+                onclick="goToStage(2)"
+                data-i18n="enterBtn"
+              >
+                Enter the Wonderland ✨
+              </button>
+            </div>
+            <div class="hero-note" data-i18n="welcomeNote">
+              No missions. No stress. Just enjoy your little adventure. ♡
+            </div>
+          </div>
+          <div class="hero-decor decor-left" aria-hidden="true">🎁</div>
+          <div class="hero-decor decor-right" aria-hidden="true">🧸</div>
+        </div>
+        <div class="home-bottom">
+          <span>☁️ Yangon</span
+          ><span class="distance-heart">♡ miles apart, close at heart ♡</span
+          ><span>Mae Sot ☁️</span>
+        </div>
+      </section>
+
+      <section class="stage" id="stage2">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="villageTag"
+            >YOUR LITTLE DESTINATION</span
+          >
+          <h2 data-i18n="villageTitle">The Christmas Village</h2>
+          <p data-i18n="villageText">
+            Take a little walk around. Every corner has something waiting.
+          </p>
+        </div>
+        <div class="village-message">
+          <p data-i18n="villageMessageTitle">
+            ✨ A little secret is waiting for you...
+          </p>
+          <span data-i18n="villageMessageText">
+            Look around carefully and find all three hidden hearts! ♡
+          </span>
+        </div>
+
+        <div class="village-scene">
+          <div class="village-sky">
+            <div class="moon">🌙</div>
+            <div class="village-stars">✦　·　✧　·　✦　·　✧</div>
+            <div class="cloud cloud-one">☁️</div>
+            <div class="cloud cloud-two">☁️</div>
+          </div>
+
+          <div class="village-hills"></div>
+
+          <div class="village-houses">
+            <div class="house house-one">
+              <div class="chimney"></div>
+              <div class="house-roof"></div>
+              <div class="house-body">
+                <div class="window">✦</div>
+                <div class="door"></div>
+              </div>
+            </div>
+
+            <div class="house house-two">
+              <div class="chimney"></div>
+              <div class="house-roof"></div>
+              <div class="house-body">
+                <div class="window">✦</div>
+                <div class="door"></div>
+              </div>
+            </div>
+
+            <div class="village-tree">🎄</div>
+            <div class="village-snowman">⛄</div>
+            <div class="village-gifts">🎁🎁</div>
+          </div>
+
+          <button
+            class="hidden-heart heart-a"
+            aria-label="Find hidden heart 1"
+            onclick="findHeart(1)"
+          >
+            ♡
+          </button>
+          <button
+            class="hidden-heart heart-b"
+            aria-label="Find hidden heart 2"
+            onclick="findHeart(2)"
+          >
+            ♡
+          </button>
+          <button
+            class="hidden-heart heart-c"
+            aria-label="Find hidden heart 3"
+            onclick="findHeart(3)"
+          >
+            ♡
+          </button>
+        </div>
+
+        <div class="scene-caption" id="heartProgress">
+          Find the little hidden hearts around the village: 0 / 3 ♡
+        </div>
+
+        <div class="location-grid">
+          <button class="location-card" onclick="openPlace('bakery')">
+            <span>🍪</span><strong data-i18n="bakery">Cookie Bakery</strong
+            ><small data-i18n="bakeryDesc">Sweet things are happening</small>
+          </button>
+          <button class="location-card" onclick="openPlace('toyshop')">
+            <span>🧸</span><strong data-i18n="toyshop">Toy Shop</strong
+            ><small data-i18n="toyshopDesc">A shop full of cuteness</small>
+          </button>
+          <button class="location-card" onclick="openPlace('postoffice')">
+            <span>💌</span
+            ><strong data-i18n="postoffice">Christmas Post Office</strong
+            ><small data-i18n="postofficeDesc">A little message for you</small>
+          </button>
+          <button class="location-card" onclick="openPlace('cafe')">
+            <span>☕</span><strong data-i18n="cafe">Snowy Café</strong
+            ><small data-i18n="cafeDesc">Warm drinks, cozy moments</small>
+          </button>
+        </div>
+        <div
+          class="place-popup glass"
+          id="placePopup"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="placeTitle"
+        >
+          <button class="popup-close" onclick="closePlace()" aria-label="Close">
+            ×
+          </button>
+          <div class="popup-icon" id="placeIcon">🍪</div>
+          <h3 id="placeTitle"></h3>
+          <p id="placeDescription"></p>
+          <button class="small-btn" onclick="closePlace()" data-i18n="lovely">
+            Lovely! ♡
+          </button>
+        </div>
+        <div class="stage-footer">
+          <button
+            class="primary-btn"
+            onclick="goToStage(3)"
+            data-i18n="parkBtn"
+          >
+            Let's visit the amusement park 🎡
+          </button>
+        </div>
+      </section>
+
+      <section class="stage" id="stage3">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="parkTag">LET THE FUN BEGIN</span>
+          <h2 data-i18n="parkTitle">Christmas Amusement Park</h2>
+          <p data-i18n="parkText">
+            Choose an attraction. Don't worry, everything is free!
+          </p>
+        </div>
+        <div class="park-banner glass">
+          <div class="park-lights">✦ ✧ ✦ ✧ ✦ ✧ ✦</div>
+          <div class="ferris-wheel">
+            <div class="wheel-spokes"></div>
+            <div class="wheel-center">❄</div>
+            <span class="cabin cabin-one">🎁</span
+            ><span class="cabin cabin-two">🔔</span
+            ><span class="cabin cabin-three">⭐</span
+            ><span class="cabin cabin-four">🎄</span>
+          </div>
+          <div class="park-banner-text">
+            <span>❄ WINTER FUN FAIR ❄</span
+            ><strong>One day. Unlimited fun.</strong>
+          </div>
+        </div>
+        <div class="activity-grid">
+          <button class="activity-card" onclick="startGame('snowflake')">
+            <span class="activity-icon">❄️</span
+            ><strong data-i18n="snowGame">Catch the Snowflakes</strong
+            ><small data-i18n="snowGameDesc">Catch as many as you can!</small>
+          </button>
+          <button class="activity-card" onclick="startGame('snowball')">
+            <span class="activity-icon">☃️</span>
+            <strong data-i18n="snowballGame">Snowball Fight</strong>
+            <small data-i18n="snowballGameDesc"
+              >Hit the snow targets before time runs out!</small
+            >
+          </button>
+          <button class="activity-card" onclick="startGame('quiz')">
+            <span class="activity-icon">🎄</span
+            ><strong data-i18n="quizGame">Christmas Quiz</strong
+            ><small data-i18n="quizGameDesc"
+              >Test your Christmas knowledge</small
+            >
+          </button>
+          <button class="activity-card" onclick="startGame('gift')">
+            <span class="activity-icon">🎁</span
+            ><strong data-i18n="giftGame">Pick a Gift</strong
+            ><small data-i18n="giftGameDesc">Choose your mystery present</small>
+          </button>
+          <button class="activity-card" onclick="startGame('fortune')">
+            <span class="activity-icon">🔮</span
+            ><strong data-i18n="fortuneGame">Christmas Fortune</strong
+            ><small data-i18n="fortuneGameDesc"
+              >Your festive fortune awaits</small
+            >
+          </button>
+        </div>
+        <div class="game-area glass" id="gameArea">
+          <button
+            class="popup-close"
+            onclick="closeGame()"
+            aria-label="Close game"
+          >
+            ×
+          </button>
+          <div id="gameContent"></div>
+        </div>
+        <div class="stage-footer">
+          <button
+            class="primary-btn"
+            onclick="goToStage(4)"
+            data-i18n="characterBtn"
+          >
+            Meet our Christmas characters 🎅
+          </button>
+        </div>
+      </section>
+
+      <section class="stage" id="stage4">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="charactersTag">SPECIAL GUESTS</span>
+          <h2 data-i18n="charactersTitle">The Christmas Duo</h2>
+          <p data-i18n="charactersText">
+            Two little troublemakers have arrived at the village.
+          </p>
+        </div>
+        <div class="character-scene glass">
+          <div class="character-snow">❄　✧　❄　✧　❄</div>
+
+          <div class="photo-memory">
+            <div class="photo-gallery">
+              <button
+                class="gallery-nav"
+                onclick="changePhoto(-1)"
+                aria-label="Previous photo"
+              >
+                ❮
+              </button>
+
+              <div class="gallery-card">
+                <div class="photo-frame">
+                  <img
+                    id="galleryPhoto"
+                    src="photos/Christmas_photo_duo.png"
+                    alt="Christmas memory 1"
+                  />
+                </div>
+
+                <div class="gallery-actions">
+                  <a
+                    id="downloadPhoto"
+                    href="photos/Christmas_photo_duo.png"
+                    download="Christmas-Memory-1.png"
+                    class="download-btn"
+                  >
+                    ⬇ Download Photo
+                  </a>
+                </div>
+
+                <p id="photoCounter">1 / 18</p>
+              </div>
+
+              <button
+                class="gallery-nav"
+                onclick="changePhoto(1)"
+                aria-label="Next photo"
+              >
+                ❯
+              </button>
+            </div>
+
+            <p class="gallery-caption">
+              A little collection of Christmas memories, just for you ♡
+            </p>
+          </div>
+
+          <div
+            class="character-speech"
+            id="characterSpeech"
+            data-i18n="characterSpeech"
+          >
+            Wadi, guess what? I have a Christmas surprise for you! 🎁
+          </div>
+          <button
+            class="small-btn"
+            onclick="characterTalk()"
+            data-i18n="talkBtn"
+          >
+            Talk to them 💬
+          </button>
+        </div>
+        <div class="character-facts">
+          <div class="fact-card">
+            <span>☁️</span
+            ><strong data-i18n="fact1Title">Cloud Watchers</strong>
+            <p data-i18n="fact1Text">
+              Sometimes the best adventure is doing absolutely nothing.
+            </p>
+          </div>
+          <div class="fact-card">
+            <span>🍫</span
+            ><strong data-i18n="fact2Title">Hot Chocolate Team</strong>
+            <p data-i18n="fact2Text">
+              A warm drink can fix approximately 73% of problems.
+            </p>
+          </div>
+          <div class="fact-card">
+            <span>🐻</span
+            ><strong data-i18n="fact3Title">Professional Cuties</strong>
+            <p data-i18n="fact3Text">
+              Their main job is being cute. They take it seriously.
+            </p>
+          </div>
+        </div>
+        <div class="stage-footer">
+          <button
+            class="primary-btn"
+            onclick="goToStage(5)"
+            data-i18n="finalBtn"
+          >
+            One last little surprise ✨
+          </button>
+        </div>
+      </section>
+
+      <section class="stage" id="stage5">
+        <div class="final-world glass">
+          <div class="final-lights">✧　✦　✧　✦　✧　✦</div>
+          <div class="final-clouds" aria-hidden="true">☁️　☁️　☁️</div>
+          <button
+            class="final-gift"
+            id="finalGift"
+            onclick="openFinalGift()"
+            aria-label="Open final gift"
+          >
+            🎁
+          </button>
+          <h2 data-i18n="finalTitle">A Little Something for You</h2>
+          <p data-i18n="finalText">
+            You've explored the village, visited the park, and met the little
+            duo. But there's one last thing...
+          </p>
+          <button
+            class="primary-btn"
+            id="openGiftBtn"
+            onclick="openFinalGift()"
+            data-i18n="openGift"
+          >
+            Open your final surprise 🎀
+          </button>
+          <div class="final-message hidden" id="finalMessage">
+            <div class="final-stars">⭐ ✨ 🌙 ✨ ⭐</div>
+            <h3 data-i18n="messageTitle">Merry Christmas, Baby Wadi! ♡</h3>
+            <p data-i18n="messageText">
+              I hope this little world made you smile. Even though we're far
+              apart, I hope one day we can meet and make beautiful memories
+              together.
+            </p>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="final-note" data-i18n="messageNote">
+              Take care of yourself, keep smiling, and don't forget to enjoy the
+              little things. ☁️
+            </div>
+            <div class="final-signature">
+              Made with a little Christmas magic<br /><strong
+                >— John John ♡</strong
+              >
+            </div>
+            <div class="final-confetti">🎄 🎁 ❄️ 🧸 🍪 ⭐</div>
+            <button
+              class="small-btn"
+              onclick="replayLetter()"
+              data-i18n="replayBtn"
+            >
+              Read my letter again ♡
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="stage-nav" aria-label="Wonderland stages">
+      <button
+        onclick="goToStage(1)"
+        class="nav-dot active"
+        data-stage="1"
+        aria-label="Home"
+      >
+        ✦
+      </button>
+      <button
+        onclick="goToStage(2)"
+        class="nav-dot"
+        data-stage="2"
+        aria-label="Village"
+      >
+        🏘
+      </button>
+      <button
+        onclick="goToStage(3)"
+        class="nav-dot"
+        data-stage="3"
+        aria-label="Park"
+      >
+        🎡
+      </button>
+      <button
+        onclick="goToStage(4)"
+        class="nav-dot"
+        data-stage="4"
+        aria-label="Characters"
+      >
+        ♡
+      </button>
+      <button
+        onclick="goToStage(5)"
+        class="nav-dot"
+        data-stage="5"
+        aria-label="Surprise"
+      >
+        🎁
+      </button>
+    </nav>
+    <footer class="site-footer">
+      <span>Made with ❄ and a little imagination</span
+      ><span>© Christmas Wonderland ♡</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
